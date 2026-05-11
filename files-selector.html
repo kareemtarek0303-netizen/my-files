@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملفاتي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --card: #1a1a24;
+    --accent: #e8c547;
+    --accent2: #f0a500;
+    --text: #f0ece0;
+    --muted: #7a7a8a;
+    --border: rgba(232, 197, 71, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(232,197,71,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(240,165,0,0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .header-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 28px;
+    box-shadow: 0 8px 32px rgba(232,197,71,0.3);
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-text { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* File cards */
+  .files-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .file-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s ease;
+    animation: fadeUp 0.5s ease both;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .file-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(232,197,71,0.05), transparent);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .file-card:hover {
+    border-color: rgba(232,197,71,0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(232,197,71,0.1);
+  }
+
+  .file-card:hover::before { opacity: 1; }
+
+  .file-card:active { transform: translateY(0); }
+
+  .file-card:nth-child(1) { animation-delay: 0.1s; }
+  .file-card:nth-child(2) { animation-delay: 0.15s; }
+  .file-card:nth-child(3) { animation-delay: 0.2s; }
+  .file-card:nth-child(4) { animation-delay: 0.25s; }
+  .file-card:nth-child(5) { animation-delay: 0.3s; }
+  .file-card:nth-child(6) { animation-delay: 0.35s; }
+
+  .file-num {
+    width: 36px;
+    height: 36px;
+    background: rgba(232,197,71,0.1);
+    border: 1px solid rgba(232,197,71,0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .file-icon {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(231,76,60,0.3);
+  }
+
+  .file-icon svg { width: 22px; height: 22px; fill: white; }
+
+  .file-info { flex: 1; min-width: 0; }
+
+  .file-name {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .file-type {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .file-arrow {
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all 0.25s ease;
+  }
+
+  .file-card:hover .file-arrow {
+    color: var(--accent);
+    transform: translateX(-4px);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 48px;
+    font-size: 12px;
+    color: var(--muted);
+    animation: fadeUp 0.6s ease 0.5s both;
+  }
+
+  .footer span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="header-icon">📁</div>
+    <h1>الملفات</h1>
+    <p class="subtitle">اختر الملف اللي عايز تفتحه</p>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-text">٦ ملفات</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="files-grid">
+
+    <a class="file-card" href="https://drive.google.com/file/d/1iZ37xWYrfANYwSM5pDm_8rSqQp9YEyzF/view" target="_blank">
+      <div class="file-num">١</div>
+      <div class="file-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+      </div>
+      <div class="file-info">
+        <div class="file-name">الملف الأول</div>
+        <div class="file-type">PDF Document</div>
+      </div>
+      <div class="file-arrow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+    </a>
+
+    <a class="file-card" href="https://drive.google.com/file/d/1m6cyqW7P78kax391Ht4_oQJM5I8uTLFZ/view" target="_blank">
+      <div class="file-num">٢</div>
+      <div class="file-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+      </div>
+      <div class="file-info">
+        <div class="file-name">الملف الثاني</div>
+        <div class="file-type">PDF Document</div>
+      </div>
+      <div class="file-arrow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+    </a>
+
+    <a class="file-card" href="https://drive.google.com/file/d/147V68mPezxCOW9DHWVvF7YtM1b2t0Ptt/view" target="_blank">
+      <div class="file-num">٣</div>
+      <div class="file-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+      </div>
+      <div class="file-info">
+        <div class="file-name">الملف الثالث</div>
+        <div class="file-type">PDF Document</div>
+      </div>
+      <div class="file-arrow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+    </a>
+
+    <a class="file-card" href="https://drive.google.com/file/d/1U0snJJjszAD2Ys7XFKwo5FOjXj5iQ5ua/view" target="_blank">
+      <div class="file-num">٤</div>
+      <div class="file-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+      </div>
+      <div class="file-info">
+        <div class="file-name">الملف الرابع</div>
+        <div class="file-type">PDF Document</div>
+      </div>
+      <div class="file-arrow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+    </a>
+
+    <a class="file-card" href="https://drive.google.com/file/d/1azrcLz752aV4dQnG4JLWLQ0MdwFzXs44/view" target="_blank">
+      <div class="file-num">٥</div>
+      <div class="file-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+      </div>
+      <div class="file-info">
+        <div class="file-name">الملف الخامس</div>
+        <div class="file-type">PDF Document</div>
+      </div>
+      <div class="file-arrow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+    </a>
+
+    <a class="file-card" href="https://drive.google.com/file/d/1a1r0qtQya21JTAwfwVO-kpB19vxlpkh4/view" target="_blank">
+      <div class="file-num">٦</div>
+      <div class="file-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM6 20V4h5v7h7v9H6z"/></svg>
+      </div>
+      <div class="file-info">
+        <div class="file-name">الملف السادس</div>
+        <div class="file-type">PDF Document</div>
+      </div>
+      <div class="file-arrow">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="footer">
+    اضغط على أي ملف لفتحه مباشرة 📄
+  </div>
+
+</div>
+</body>
+</html>
